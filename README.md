@@ -1,13 +1,5 @@
 # news 项目
 这是一个包含后端（Java Web）和前端（Vue 3 + Vite）的小型新闻系统项目。
-可选项（你可以选择）：
-- 在仓库根补充更详细的运行文档（例如数据库建表语句、端口与配置说明）；
-- 在 Gitee 仓库页面添加协作者并设置权限，或启用分支保护；
-- 为前端添加一个简单的 CI 配置（例如构建并发布到静态托管服务）。
-
-告诉我你想接着做哪件事，我来按步骤帮你完成。
-项目包含后端（Java Web）和前端（Vue + Vite）两部分，放在仓库的不同子目录中。
-
 ---
 
 ## 本地运行（前端）
@@ -17,8 +9,6 @@
 前提：已安装 Node.js（建议 16+）和 npm。
 
 在项目根或直接在 `news_ui` 目录运行：
-
-命令行示例（在前端子目录下运行）：
 ```cmd
 cd <前端目录路径>
 npm install
@@ -58,6 +48,47 @@ npm run build
 - MySQL（若项目依赖数据库，请根据 `jdbc.properties` 配置创建数据库与表）
 
 ---
+
+## 数据库（安装与初始化）
+
+项目使用 MySQL 作为数据库。仓库中已包含示例数据导出文件 `news.sql`，请按下面步骤初始化数据库：
+
+1. 安装 MySQL（或使用已有的 MySQL 实例）。建议版本：MySQL 5.7 / 8.x。
+2. 在 MySQL 中创建数据库并设置字符集：
+
+```sql
+CREATE DATABASE news CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+```
+
+3. 导入仓库中的 `news.sql` 文件（在项目根）：
+
+命令行示例：
+```bash
+mysql -u <db_user> -p < news.sql
+```
+或
+```bash
+mysql -u <db_user> -p -e "source /path/to/news.sql"
+```
+
+4. 配置 JDBC 连接信息：
+   - 项目中有 JDBC 配置文件（示例路径在后端子目录下的 `jdbc.properties`），其中包含如下默认配置：
+
+```properties
+driverClassName=com.mysql.cj.jdbc.Driver
+url=jdbc:mysql://localhost:3306/news
+username=root
+password=123456
+```
+
+   - 请根据你的数据库实际信息修改 `url`、`username` 和 `password`。部署时请避免将明文密码提交到仓库，推荐使用环境变量或在部署管道中注入配置文件。
+
+5. 启动后端应用（使用你的 IDE 或将 war 部署到 Tomcat），确认能连接到数据库并且接口正常工作。
+
+常见问题：
+- 若导入时报错字符集或排序规则问题，请确认数据库字符集为 utf8mb4。
+- 若连接被拒绝，检查防火墙与 MySQL 的 bind-address 配置（是否允许远程连接）。
+
 
 ## Gitee 仓库管理建议
 
