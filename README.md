@@ -6,22 +6,21 @@
 - 为前端添加一个简单的 CI 配置（例如构建并发布到静态托管服务）。
 
 告诉我你想接着做哪件事，我来按步骤帮你完成。
-- news/           后端 Java Web 项目（src、web 等）
-- news_ui/        前端 Vue 3 项目（Vite）
+项目包含后端（Java Web）和前端（Vue + Vite）两部分，放在仓库的不同子目录中。
 
 ---
 
 ## 本地运行（前端）
 
-前端位于 `news_ui` 目录，使用 Node + Vite。
+前端位于仓库的前端子目录，使用 Node + Vite。
 
 前提：已安装 Node.js（建议 16+）和 npm。
 
 在项目根或直接在 `news_ui` 目录运行：
 
-Windows (cmd):
+命令行示例（在前端子目录下运行）：
 ```cmd
-cd C:\Users\Administrator\Desktop\news\news_ui
+cd <前端目录路径>
 npm install
 npm run dev
 ```
@@ -37,7 +36,7 @@ npm run build
 
 ## 本地运行（后端）
 
-后端位于 `news` 目录，结构为传统 Java Web 项目（`src`、`web/WEB-INF` 等）。
+后端位于仓库的后端子目录，结构为传统 Java Web 项目（`src`、`web/WEB-INF` 等）。
 
 运行方式取决于你的开发环境：
 
@@ -48,7 +47,7 @@ npm run build
 2. 手动部署
    - 如果没有构建工具配置，可将 `news/web` 按照标准 WebApp 结构打包为 WAR，部署到 Tomcat。
 
-注意：项目可能需要数据库（请查看 `news/resources/jdbc.properties` 或 `news/src/jdbc.properties` 配置并准备相应的数据库）。
+注意：项目可能需要数据库（请查看后端目录下的 jdbc 配置文件并准备相应的数据库）。
 
 ---
 
